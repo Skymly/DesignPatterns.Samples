@@ -8,7 +8,7 @@
 
 ## 环境要求
 
-- Command Router 示例使用 C# 15，需要 [.NET 11 SDK](https://dotnet.microsoft.com/download)。运行 net8.0 示例需要 .NET 8 运行时，完整 CI 还需要 .NET 10 运行时。
+- Command Router 示例使用 C# 15，需要 [.NET 11 SDK](https://dotnet.microsoft.com/download)。[`global.json`](global.json) 指定 SDK 10.0.301 并启用 `latestMajor`，安装 SDK 11 后，.NET CLI 会选用它。运行示例还需要 .NET 8 运行时，完整 CI 的 Nuke 构建程序使用 .NET 10 运行时。
 
 ## 克隆布局
 

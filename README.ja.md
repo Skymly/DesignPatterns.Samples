@@ -8,7 +8,7 @@
 
 ## 前提条件
 
-- Command Router サンプルは C# 15 を使用するため、[.NET 11 SDK](https://dotnet.microsoft.com/download) が必要です。net8.0 サンプルの実行には .NET 8 ランタイム、CI 全体の実行には .NET 10 ランタイムも必要です。
+- Command Router サンプルは C# 15 を使用するため、[.NET 11 SDK](https://dotnet.microsoft.com/download) が必要です。[`global.json`](global.json) は SDK 10.0.301 と `latestMajor` を指定しているため、SDK 11 をインストールすると .NET CLI がそれを選択します。サンプルの実行には .NET 8 ランタイム、CI 全体で使用する Nuke ビルドホストの実行には .NET 10 ランタイムも必要です。
 
 ## クローン構成
 

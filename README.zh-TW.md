@@ -8,7 +8,7 @@
 
 ## 環境需求
 
-- Command Router 範例使用 C# 15，需要 [.NET 11 SDK](https://dotnet.microsoft.com/download)。執行 net8.0 範例需要 .NET 8 執行階段，完整 CI 還需要 .NET 10 執行階段。
+- Command Router 範例使用 C# 15，需要 [.NET 11 SDK](https://dotnet.microsoft.com/download)。[`global.json`](global.json) 指定 SDK 10.0.301 並啟用 `latestMajor`，安裝 SDK 11 後，.NET CLI 會選用它。執行範例還需要 .NET 8 執行階段，完整 CI 的 Nuke 建置程式使用 .NET 10 執行階段。
 
 ## 複製目錄版面
 

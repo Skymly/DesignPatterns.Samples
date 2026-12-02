@@ -4,10 +4,15 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>15.0</LangVersion>
     <Nullable>enable</Nullable>
     <RootNamespace>DesignPatterns.Samples.CommandRouter</RootNamespace>
     <DesignPatternsSampleKind>DependencyInjection</DesignPatternsSampleKind>
     <Description>Console sample for Command Router: manual builder, [RegisterCommandHandler] generator, SendAsync / TrySendAsync, and DI (RegisterDi + AddCommandRouter).</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Polyfill" Version="11.4.2" PrivateAssets="all" />
+  </ItemGroup>
 
 </Project>

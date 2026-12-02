@@ -8,7 +8,7 @@ Runnable console applications for **[Skymly/DesignPatterns](https://github.com/S
 
 ## Prerequisites
 
-- [.NET SDK 8](https://dotnet.microsoft.com/download) (see [`global.json`](global.json))
+- Install the [.NET 11 SDK](https://dotnet.microsoft.com/download) for the C# 15 Command Router sample. [`global.json`](global.json) specifies SDK 10.0.301 with `latestMajor` roll-forward, so the .NET CLI selects SDK 11 when installed. Running the samples also requires the .NET 8 runtime. The full CI gate uses the .NET 10 runtime for its Nuke build host.
 
 ## Clone layout
 
@@ -32,6 +32,7 @@ When `../DesignPatterns/DesignPatterns.slnx` exists, `UseLocalDesignPatterns` is
 ## Run one sample
 
 ```powershell
+dotnet run --project DesignPatterns.Samples.CommandRouter -c Release
 dotnet run --project DesignPatterns.Samples.Strategy -c Release
 dotnet run --project DesignPatterns.Samples.DependencyInjection -c Release
 ```
@@ -50,7 +51,7 @@ Equivalent: `dotnet run --project build/_build.csproj -- --root . --target Ci --
 |--------|--------------|
 | **DesignPatterns.Samples.Strategy** | `[RegisterStrategy]` → Keys + static `Instance` registry; sync pay + async `ExecuteAsync`; guard predicate (`TryGetWithGuard`); execution tracing (`ExecuteTracedAsync`) |
 | **DesignPatterns.Samples.Chain** | `[HandlerOrder]` → generated handler pipeline; traced invocation (`InvokeTracedAsync`); exception observability (`IHandlerExceptionObserver`) |
-| **DesignPatterns.Samples.CommandRouter** | Manual `CommandRouterBuilder` + `[RegisterCommandHandler]` → `SendAsync` / `TrySendAsync`; DI via `RegisterDi` + `AddCommandRouter` |
+| **DesignPatterns.Samples.CommandRouter** | Business-owned order result union (accepted, out of stock, payment declined), manual `CommandRouterBuilder` + `[RegisterCommandHandler]` → `SendAsync` / `TrySendAsync`; DI via `RegisterDi` + `AddCommandRouter` |
 | **DesignPatterns.Samples.Composite** | `[CompositePart]` → `BuildForest()` / `TraverseForest` (+ `BuildRoot`, manual builder) |
 | **DesignPatterns.Samples.Factory** | `[RegisterFactory]` factory registry; async factory (`IAsyncFactoryRegistry`); pooled factory (`IPooledFactoryRegistry` with `RentAsync`/`Return`) |
 | **DesignPatterns.Samples.RegisterFactory** | Manual `FactoryRegistryBuilder` registration |

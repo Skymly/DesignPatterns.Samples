@@ -8,7 +8,7 @@
 
 ## 环境要求
 
-- [.NET SDK 8](https://dotnet.microsoft.com/download)（见 [`global.json`](global.json)）
+- Command Router 示例使用 C# 15，需要 [.NET 11 SDK](https://dotnet.microsoft.com/download)。[`global.json`](global.json) 指定 SDK 10.0.301 并启用 `latestMajor`，安装 SDK 11 后，.NET CLI 会选用它。运行示例还需要 .NET 8 运行时，完整 CI 的 Nuke 构建程序使用 .NET 10 运行时。
 
 ## 克隆布局
 
@@ -32,6 +32,7 @@ cd DesignPatterns.Samples
 ## 运行单个示例
 
 ```powershell
+dotnet run --project DesignPatterns.Samples.CommandRouter -c Release
 dotnet run --project DesignPatterns.Samples.Strategy -c Release
 dotnet run --project DesignPatterns.Samples.DependencyInjection -c Release
 ```
@@ -50,7 +51,7 @@ dotnet run --project DesignPatterns.Samples.DependencyInjection -c Release
 |----------|----------|
 | **DesignPatterns.Samples.Strategy** | `[RegisterStrategy]` → 键常量 + 静态 `Instance` 注册表；同步 `Pay` + 异步 `ExecuteAsync`；守卫谓词（`TryGetWithGuard`）；执行追踪（`ExecuteTracedAsync`） |
 | **DesignPatterns.Samples.Chain** | `[HandlerOrder]` → 生成处理器管线；追踪调用（`InvokeTracedAsync`）；异常可观测性（`IHandlerExceptionObserver`） |
-| **DesignPatterns.Samples.CommandRouter** | 手动 `CommandRouterBuilder` + `[RegisterCommandHandler]` → `SendAsync` / `TrySendAsync`；通过 `RegisterDi` + `AddCommandRouter` 接入 DI |
+| **DesignPatterns.Samples.CommandRouter** | 订单模块定义的结果 union（已接受、库存不足、支付被拒），手动 `CommandRouterBuilder` + `[RegisterCommandHandler]` → `SendAsync` / `TrySendAsync`；通过 `RegisterDi` + `AddCommandRouter` 接入 DI |
 | **DesignPatterns.Samples.Composite** | `[CompositePart]` → `BuildForest()` / `TraverseForest`（+ `BuildRoot`、手动构建器） |
 | **DesignPatterns.Samples.Factory** | `[RegisterFactory]` 工厂注册表；异步工厂（`IAsyncFactoryRegistry`）；对象池工厂（`IPooledFactoryRegistry` 的 `RentAsync`/`Return`） |
 | **DesignPatterns.Samples.RegisterFactory** | 手动 `FactoryRegistryBuilder` 注册 |

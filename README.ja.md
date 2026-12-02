@@ -8,7 +8,7 @@
 
 ## 前提条件
 
-- [.NET SDK 8](https://dotnet.microsoft.com/download)（[`global.json`](global.json) を参照）
+- Command Router サンプルは C# 15 を使用するため、[.NET 11 SDK](https://dotnet.microsoft.com/download) が必要です。[`global.json`](global.json) は SDK 10.0.301 と `latestMajor` を指定しているため、SDK 11 をインストールすると .NET CLI がそれを選択します。サンプルの実行には .NET 8 ランタイム、CI 全体で使用する Nuke ビルドホストの実行には .NET 10 ランタイムも必要です。
 
 ## クローン構成
 
@@ -32,6 +32,7 @@ cd DesignPatterns.Samples
 ## 単体サンプルの実行
 
 ```powershell
+dotnet run --project DesignPatterns.Samples.CommandRouter -c Release
 dotnet run --project DesignPatterns.Samples.Strategy -c Release
 dotnet run --project DesignPatterns.Samples.DependencyInjection -c Release
 ```
@@ -50,7 +51,7 @@ dotnet run --project DesignPatterns.Samples.DependencyInjection -c Release
 |----------|------|
 | **DesignPatterns.Samples.Strategy** | `[RegisterStrategy]` → キー定数 + 静的 `Instance` レジストリ；同期 `Pay` + 非同期 `ExecuteAsync`；ガード述語（`TryGetWithGuard`）；実行トレース（`ExecuteTracedAsync`） |
 | **DesignPatterns.Samples.Chain** | `[HandlerOrder]` → 生成ハンドラーパイプライン；トレース呼び出し（`InvokeTracedAsync`）；例外可観測性（`IHandlerExceptionObserver`） |
-| **DesignPatterns.Samples.CommandRouter** | 手動 `CommandRouterBuilder` + `[RegisterCommandHandler]` → `SendAsync` / `TrySendAsync`；`RegisterDi` + `AddCommandRouter` による DI 連携 |
+| **DesignPatterns.Samples.CommandRouter** | 注文モジュールで定義した結果の union（受注、在庫切れ、決済拒否）、手動 `CommandRouterBuilder` + `[RegisterCommandHandler]` → `SendAsync` / `TrySendAsync`；`RegisterDi` + `AddCommandRouter` による DI 連携 |
 | **DesignPatterns.Samples.Composite** | `[CompositePart]` → `BuildForest()` / `TraverseForest`（+ `BuildRoot`、手動ビルダー） |
 | **DesignPatterns.Samples.Factory** | `[RegisterFactory]` ファクトリーレジストリ；非同期ファクトリー（`IAsyncFactoryRegistry`）；プールファクトリー（`IPooledFactoryRegistry` の `RentAsync`/`Return`） |
 | **DesignPatterns.Samples.RegisterFactory** | 手動 `FactoryRegistryBuilder` 登録 |
